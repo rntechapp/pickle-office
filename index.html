@@ -1472,27 +1472,34 @@ const BOSS_GLYPH = '<path d="M9.4 10.2 L11.2 4.6 L14.8 7.7 L16 3.2 L17.2 7.7 L20
    - 피클: 흰 둥근 사각형 + 초록 피클 캐릭터(두 봉우리) + 세로로 긴 검정 눈 2개
    - Muse: 흰 둥근 사각형 + 파란 붓글씨 물결 M
    - Vooy: 어두운 둥근 사각형 + 민트 고양이귀 얼굴(하트 눈·윙크 '<' 눈·웃는 입) */
-const MON_ICONS = {
-  // Jane 보스: 보라색 ㅅ + 작은 금관
-  boss: () => '<svg viewBox="0 0 32 32">' + BOSS_GLYPH + '</svg>',
-  // Annie: 피클 앱 아이콘
-  annie: () => '<svg viewBox="0 0 32 32">'
+let _pkUid = 0;
+function pickleMonitorIcon() {
+  const uid = ++_pkUid;
+  const clip = 'mkPkClip' + uid, grad = 'mkPkG' + uid;
+  return '<svg viewBox="0 0 32 32">'
     + '<defs>'
-    + '<clipPath id="mkPkClip"><rect x=".7" y=".7" width="30.6" height="30.6" rx="8.6"/></clipPath>'
-    + '<linearGradient id="mkPkG" x1=".1" y1="0" x2=".3" y2="1">'
+    + '<clipPath id="' + clip + '"><rect x=".7" y=".7" width="30.6" height="30.6" rx="8.6"/></clipPath>'
+    + '<linearGradient id="' + grad + '" x1=".1" y1="0" x2=".3" y2="1">'
     + '<stop offset="0" stop-color="#14D255"/><stop offset=".5" stop-color="#08C545"/><stop offset="1" stop-color="#03AC39"/>'
     + '</linearGradient>'
     + '</defs>'
-    + '<g clip-path="url(#mkPkClip)">'
+    + '<g clip-path="url(#' + clip + ')">'
     + '<rect x=".7" y=".7" width="30.6" height="30.6" fill="#F4F4F4"/>'
-    + '<path d="M5.8 24.4 C5.2 19.8 5.5 14.2 6.4 11 C7.4 6.8 9.7 5 12.6 5.3 C14.5 5.6 15.8 6.4 16.7 7.8 C17.4 8.9 18.4 8.8 19.2 7.8 C20.6 6.2 22.3 4.9 24.4 4.6 C27.5 4.2 29.4 5.7 30.1 8.3 C30.7 10.4 30.9 12.6 30.9 15.2 L30.9 20.6 C30.9 24.8 28.4 27.6 24.2 29 C20.4 30.3 15.4 30.4 11.6 29.2 C8.4 28.2 6.4 26.8 5.8 24.4 Z" fill="url(#mkPkG)"/>'
+    + '<path d="M5.8 24.4 C5.2 19.8 5.5 14.2 6.4 11 C7.4 6.8 9.7 5 12.6 5.3 C14.5 5.6 15.8 6.4 16.7 7.8 C17.4 8.9 18.4 8.8 19.2 7.8 C20.6 6.2 22.3 4.9 24.4 4.6 C27.5 4.2 29.4 5.7 30.1 8.3 C30.7 10.4 30.9 12.6 30.9 15.2 L30.9 20.6 C30.9 24.8 28.4 27.6 24.2 29 C20.4 30.3 15.4 30.4 11.6 29.2 C8.4 28.2 6.4 26.8 5.8 24.4 Z" fill="url(#' + grad + ')"/>'
     + '<circle cx="2" cy="17.6" r="6.4" fill="#F4F4F4"/>'
     + '<ellipse cx="14" cy="18.2" rx="2.35" ry="4.1" fill="#0E0E0E"/>'
     + '<ellipse cx="22.4" cy="17.9" rx="2.35" ry="4.1" fill="#0E0E0E"/>'
     + '<ellipse cx="15.3" cy="15.1" rx=".8" ry="1.05" fill="#FFFFFF" opacity=".92"/>'
     + '<ellipse cx="23.7" cy="14.8" rx=".8" ry="1.05" fill="#FFFFFF" opacity=".92"/>'
     + '</g>'
-    + '</svg>',
+    + '</svg>';
+}
+const MON_ICONS = {
+  // Jane 보스: 보라색 ㅅ + 작은 금관
+  boss: () => '<svg viewBox="0 0 32 32">' + BOSS_GLYPH + '</svg>',
+  // Annie·Silvia 등 일반 피클: 피클 앱 아이콘
+  annie: pickleMonitorIcon,
+  pickle: pickleMonitorIcon,
   // 부이Jane: Vooy 앱 아이콘
   buyi: () => '<svg viewBox="0 0 32 32">'
     + '<defs>'
@@ -1523,10 +1530,11 @@ const MON_ICONS = {
 };
 
 const MON_COLORS = {
-  boss:  ['#DDD6FE', 'rgba(139,92,246,.52)'],    // Jane 보스: 보라
-  annie: ['#A8F0BF', 'rgba(8,197,69,.5)'],       // 피클: 초록
-  buyi:  ['#A6F6E2', 'rgba(17,227,178,.5)'],     // Vooy: 민트
-  muse:  ['#BFD8FB', 'rgba(0,101,212,.5)']       // Muse: 파랑
+  boss:   ['#DDD6FE', 'rgba(139,92,246,.52)'],   // Jane 보스: 보라
+  annie:  ['#A8F0BF', 'rgba(8,197,69,.5)'],      // 피클: 초록
+  pickle: ['#A8F0BF', 'rgba(8,197,69,.5)'],      // 일반 피클(Silvia 등): 초록
+  buyi:   ['#A6F6E2', 'rgba(17,227,178,.5)'],    // Vooy: 민트
+  muse:   ['#BFD8FB', 'rgba(0,101,212,.5)']      // Muse: 파랑
 };
 
 function escHtml(s) {

@@ -530,9 +530,9 @@
     </div>
 
     <div class="diorama" id="diorama">
-      <img src="office-bg.png" alt="비서 오피스 디오라마 — 가로로 긴 반원형 오피스, 지휘실·작업 책상 3개·회의실 원형 테이블·휴식공간·아치형 입구" width="1672" height="941">
-      <div class="zone" data-zone="meet" style="left:16.5%;top:73%"><span class="zone-pill">🏛️ 회의실</span></div>
-      <div class="zone" data-zone="lounge" style="left:81.5%;top:76%"><span class="zone-pill">☕ 휴식공간</span></div>
+      <img src="office-bg.png" alt="비서 오피스 디오라마 — 가로로 긴 반원형 오피스, 지휘실·작업 책상 4개·회의실 원형 테이블·휴식공간·아치형 입구" width="1672" height="941">
+      <div class="zone" data-zone="meet" style="left:18%;top:74%"><span class="zone-pill">🏛️ 회의실</span></div>
+      <div class="zone" data-zone="lounge" style="left:80%;top:78%"><span class="zone-pill">☕ 휴식공간</span></div>
     </div>
     <p class="office-foot">작업중 → 각자 책상(모니터에 대표 아이콘이 켜져요) · 대기중 → 휴식공간 ☕ · 자리비움 → 입구에서 💤 · <strong>Jane 보스 호출</strong>을 누르면 모두 회의실로 모여요.</p>
   </section>
@@ -1051,28 +1051,30 @@ const charEls = new Map();
 
 /* office-bg.png(1672 × 941, 가로로 긴 반원형 오피스) 위 좌표(%).
    가구 위치를 픽셀 단위로 재서 맞췄다.
-   - 지휘실: 위쪽 곡선 안쪽 중앙의 큰 보스 책상·의자 (50.3%, 23.5%)
-   - 작업 책상: 가운데 3개 (각 책상 의자 아래 35.2 / 50.0 / 63.9%, 65.5%)
-   - 회의실: 왼쪽 원형 테이블(중심 16.5%, 55%) 둘레 의자 6개
-   - 휴식공간: 오른쪽 L자 소파와 원형 커피 테이블의 러그 위 (72~87%, 62~71%)
-   - 입구: 아래 정면 아치형 문 양옆 (33.5 / 59%, 68%) */
+   - 지휘실: 위쪽 곡선 안쪽 중앙의 큰 보스 책상·의자 (50.2%, 23.8%)
+   - 작업 책상: 가운데 4개 (각 책상 의자 아래 31.3 / 42.5 / 53.9 / 65.0%, 66.0%)
+   - 회의실: 왼쪽 원형 테이블(중심 18%, 55%) 둘레 의자 6개
+   - 휴식공간: 오른쪽 L자 소파와 원형 커피 테이블의 러그 위 (71~88%, 60~70%)
+   - 입구: 아래 정면 아치형 문 양옆 (33 / 59%, 69~73%) */
 const SPOTS = {
-  boss:    [{ left: 50.3, top: 23.5 }],
-  desks:   [{ left: 35.2, top: 65.5 }, { left: 50.0, top: 65.5 }, { left: 63.9, top: 65.5 }],
-  lounge:  [{ left: 72.6, top: 62.0 }, { left: 79.4, top: 71.0 }, { left: 87.4, top: 66.0 }, { left: 68.5, top: 69.5 }],
-  meeting: [{ left: 16.5, top: 46.0 }, { left: 8.2, top: 59.0 }, { left: 25.4, top: 55.0 }, { left: 16.6, top: 66.0 }, { left: 10.6, top: 49.5 }, { left: 22.2, top: 48.5 }],
-  away:    [{ left: 33.5, top: 68.0 }, { left: 59.0, top: 68.0 }, { left: 26.5, top: 72.5 }, { left: 66.0, top: 73.0 }]
+  boss:    [{ left: 50.2, top: 23.8 }],
+  desks:   [{ left: 31.3, top: 66.0 }, { left: 42.5, top: 66.0 }, { left: 53.9, top: 66.0 }, { left: 65.0, top: 66.0 }],
+  lounge:  [{ left: 73.5, top: 60.5 }, { left: 80.0, top: 69.0 }, { left: 87.0, top: 63.5 }, { left: 70.5, top: 67.0 }],
+  meeting: [{ left: 18.6, top: 46.5 }, { left: 11.2, top: 47.6 }, { left: 9.6, top: 56.8 }, { left: 12.0, top: 66.0 }, { left: 20.4, top: 64.0 }, { left: 23.2, top: 54.0 }],
+  away:    [{ left: 40.0, top: 69.5 }, { left: 59.0, top: 69.5 }, { left: 31.5, top: 73.0 }, { left: 66.5, top: 72.5 }]
 };
 
-/* 작업 책상 3개 위 모니터의 '화면(베젤 안쪽 검은 부분)' 좌표(%)
-   office-bg.png(1672 × 941)에서 화면 영역을 픽셀로 재서 맞췄다.
-   - 왼쪽  화면: x 562–643, y 421–463  → 82 × 43 px
-   - 가운데 화면: x 795–875, y 425–466  → 81 × 42 px
-   - 오른쪽 화면: x 1036–1117, y 423–465 → 82 × 43 px */
+/* 작업 책상 4개 위 모니터의 '화면(베젤 안쪽 검은 부분)' 좌표(%)
+   office-bg.png(1672 × 941)에서 화면 영역을 픽셀로 재서 맞췄다(좌표는 화면 중심).
+   - 1번 화면: x 496–572, y 434–475 → 76 × 41 px
+   - 2번 화면: x 683–759, y 434–475 → 76 × 41 px
+   - 3번 화면: x 873–948, y 433–474 → 75 × 41 px
+   - 4번 화면: x 1060–1135, y 432–474 → 75 × 42 px */
 const MONITOR_SPOTS = [
-  { left: 36.03, top: 46.97, width: 4.90, height: 4.57 },
-  { left: 49.94, top: 47.34, width: 4.84, height: 4.46 },
-  { left: 64.38, top: 47.18, width: 4.90, height: 4.57 }
+  { left: 31.94, top: 48.30, width: 4.55, height: 4.36 },
+  { left: 43.12, top: 48.30, width: 4.55, height: 4.36 },
+  { left: 54.46, top: 48.19, width: 4.49, height: 4.36 },
+  { left: 65.64, top: 48.14, width: 4.49, height: 4.46 }
 ];
 /* 지휘실 보스 책상의 노트북은 화면이 벽 쪽을 향해 뒤판만 보이고, 보스 캐릭터와 이름표가
    그 자리를 가리므로 화면·스티커를 그리지 않는다. 보스의 대표 아이콘은 캐릭터 옆 상태 배지가 맡는다. */
@@ -1612,7 +1614,7 @@ function applyChar(el, p, spot, meeting) {
   }
 }
 
-/* --- 모니터 화면: 작업 책상 3개 --- */
+/* --- 모니터 화면: 작업 책상 4개 --- */
 let monitorEls = null;
 
 function buildMonitors() {
@@ -1640,11 +1642,11 @@ function buildMonitors() {
 function updateMonitors(people, layout) {
   const els = buildMonitors();
   if (!els) return;
-  const desks = [null, null, null];
+  const desks = MONITOR_SPOTS.map(() => null);
   for (const p of people) {
     const sp = layout.get(p.id);
     if (!sp || sp.zone !== "desks" || typeof sp.slot !== "number") continue;
-    if (sp.slot < 3 && p.state === "작업중") desks[sp.slot] = p;
+    if (sp.slot < desks.length && p.state === "작업중") desks[sp.slot] = p;
   }
   els.monitors.forEach((el, i) => {
     const p = desks[i];
